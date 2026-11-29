@@ -51,6 +51,11 @@ function SocketService() {
         ws.on("message", async (rawData) => {
           try {
             const { type, data } = JSON.parse(rawData);
+
+            if (type === "ping") {
+              return ws.send(JSON.stringify({ type: "pong", data }));
+            }
+
             appEvents.emit(
               EVENT.WEB_SOCKET.MESSAGE,
               userId,
