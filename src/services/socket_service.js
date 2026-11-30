@@ -219,7 +219,8 @@ function SocketService() {
   appEvents.on(EVENT.APP.USER_SESSION.EXPIRED, (userId) => {
     this.send(
       userId,
-      WEB_SOCKET.MESSAGE_TYPE.USER_SESSION.EXPIRED
+      WEB_SOCKET.MESSAGE_TYPE.USER_SESSION.EXPIRED,
+      { timestamp: performance.now() },
     );
   });
 
